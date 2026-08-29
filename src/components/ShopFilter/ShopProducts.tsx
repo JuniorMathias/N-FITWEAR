@@ -1,9 +1,8 @@
-import { products } from "../../data/products";
 import { useShop } from "./ShopContext";
 import { SaleProductCard } from "../Sale/SaleProductCard";
 
 export function ShopProducts() {
-  const { category, size, maxPrice, color } = useShop();
+  const { products, loading, category, size, maxPrice, color } = useShop();
 
   const filteredProducts = products.filter((product) => {
     const categoryMatch =
@@ -18,6 +17,14 @@ export function ShopProducts() {
 
     return categoryMatch && sizeMatch && priceMatch && colorMatch;
   });
+
+  if (loading) {
+    return (
+      <div className="flex-1 flex items-center justify-center py-20">
+        <p className="text-sm opacity-70">Carregando produtos...</p>
+      </div>
+    );
+  }
 
   return (
     <div className="flex-1">

@@ -5,7 +5,7 @@ import { BestSellers } from "../../components/BestSellers/BestSellers";
 
 export function Home() {
   return (
-    <main className="mt-20 md:mt-20">
+    <main>
       <Hero />
       <WholesaleBanner />
       <BestSellers />

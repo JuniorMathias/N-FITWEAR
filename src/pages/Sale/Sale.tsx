@@ -6,7 +6,7 @@ import { SaleHeader } from "../../components/Sale/SaleHeader";
 
 export function Sale() {
   return (
-    <main className="pt-32 pb-24">
+    <main className="pt-10 pb-24">
       <div className="mx-auto max-w-7xl px-4">
         <SaleHeader />
       <div className="pb-6">

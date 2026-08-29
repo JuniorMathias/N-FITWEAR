@@ -1,11 +1,10 @@
 import {
   useEffect,
-  useMemo,
   useRef,
   useState,
 } from "react";
 
-import { products } from "../../data/products";
+import { useProducts } from "../../hooks/useProducts";
 
 import {
   HiOutlineArrowLeft,
@@ -16,13 +15,10 @@ import { CollectionCard } from "./CollectionCard";
 import { SectionTitle } from "../ui/SectionTitle/SectionTitle";
 
 export function Collections() {
+  const { products, loading } = useProducts();
+
   const containerRef =
     useRef<HTMLDivElement>(null);
-
-  const items = useMemo(
-    () => products,
-    []
-  );
 
   const [activeIndex, setActiveIndex] =
     useState(0);
@@ -55,7 +51,7 @@ export function Collections() {
     scrollToIndex(
       Math.min(
         activeIndex + 1,
-        items.length - 1
+        products.length - 1
       )
     );
   }
@@ -117,17 +113,21 @@ export function Collections() {
           </div>
         </div>
 
-        <div
-          ref={containerRef}
-          className="flex gap-8 overflow-x-auto scroll-smooth no-scrollbar"
-        >
-          {items.map((product) => (
-            <CollectionCard
-              key={product.id}
-              product={product}
-            />
-          ))}
-        </div>
+        {loading ? (
+          <p className="text-sm text-neutral-400">Carregando produtos...</p>
+        ) : (
+          <div
+            ref={containerRef}
+            className="flex gap-8 overflow-x-auto scroll-smooth no-scrollbar"
+          >
+            {products.map((product) => (
+              <CollectionCard
+                key={product.id}
+                product={product}
+              />
+            ))}
+          </div>
+        )}
 
       </div>
     </section>

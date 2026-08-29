@@ -1,4 +1,3 @@
-import { products } from "../../data/products";
 import { getAllSizes } from "../../utils/getAllSizes";
 import { ColorSelector } from "../ui/Button/ColorSelector";
 import { SizeSelector } from "../ui/Button/SizeSelector";
@@ -6,7 +5,7 @@ import { useShop } from "./ShopContext";
 
 export function ShopFilter() {
   const {
-    category,
+    products,
     setCategory,
     size,
     setSize,
@@ -23,7 +22,8 @@ export function ShopFilter() {
     ...new Set(products.map((p) => p.category)),
   ];
 
-  const allSizes = getAllSizes();
+  const allSizes = getAllSizes(products);
+
   return (
     <aside className="w-full lg:w-72">
       <h3 className="mb-6 uppercase text-sm">Categorias</h3>

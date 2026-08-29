@@ -1,8 +1,5 @@
 import { useState } from "react";
-import type {
-  Product,
-  ProductColor,
-} from "../../types/product";
+import type { Product, ProductColor } from "../../types/product";
 
 import { ColorSelector } from "../ui/Button/ColorSelector";
 import { DiscountInfo } from "../ui/DiscountInfo/DiscountInfo";
@@ -21,30 +18,24 @@ export function ProductInfo({
   selectedColor,
   setSelectedColor,
 }: Props) {
-  const [selectedSize, setSelectedSize] =
-    useState(product.sizes[0]);
+  const [selectedSize, setSelectedSize] = useState<string | null>(
+    product.sizes[0] ?? null,
+  );
 
   const { addItem } = useCart();
   const { addToast } = useToast();
 
-
   return (
     <div>
-      <h1 className="text-4xl font-display mb-4">
-        {product.name}
-      </h1>
+      <h1 className="text-4xl font-display mb-4">{product.name}</h1>
 
-      <p className="text-2xl mb-8">
-        R${product.price.toFixed(2)}
-      </p>
+      <p className="text-2xl mb-8">R${product.price.toFixed(2)}</p>
 
       <DiscountInfo />
 
       {/* CORES */}
       <div className="mb-8">
-        <h3 className="uppercase text-sm mb-3">
-          Cor
-        </h3>
+        <h3 className="uppercase text-sm mb-3">Cor</h3>
 
         <ColorSelector
           colors={product.colors}
@@ -62,6 +53,11 @@ export function ProductInfo({
 
       <button
         onClick={() => {
+          if (!selectedSize) {
+            addToast("Selecione um tamanho", "error");
+            return;
+          }
+
           addItem(product, selectedColor, selectedSize);
 
           addToast("Produto adicionado ao carrinho 🛒", "success");

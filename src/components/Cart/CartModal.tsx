@@ -1,8 +1,8 @@
 import { getProductImage } from "../../utils/getProductImage";
-import { getColorLabel } from "../../utils/translations";
 import { useCart } from "./CartContext";
 import { Link } from "react-router-dom";
 import { FaRegTrashCan } from "react-icons/fa6";
+import { capitalize } from "../../utils/capitalize";
 
 interface CartModalProps {
   open: boolean;
@@ -74,7 +74,7 @@ export function CartModal({ open, onClose }: CartModalProps) {
                   </p>
 
                   <p className="text-xs text-gray-500">
-                    {getColorLabel(item.color, "pt")} / {item.size}
+                    {capitalize(item.color)} / {item.size}
                   </p>
 
                   <div className="flex items-center gap-2 mt-2">

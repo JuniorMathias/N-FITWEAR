@@ -22,7 +22,7 @@ export function LoginForm() {
 
       addToast("Login realizado com sucesso!", "success");
 
-      navigate("/admin/addproduto");
+      navigate("/admin/produtos");
     } catch (error: any) {
       addToast(error.message, "error");
     }

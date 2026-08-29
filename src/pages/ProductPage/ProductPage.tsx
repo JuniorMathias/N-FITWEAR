@@ -1,8 +1,8 @@
 import { useParams, useSearchParams } from "react-router-dom";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-import { getProductBySlug } from "../../data/products";
-import type { ProductColor } from "../../types/product";
+import { getProductBySlug } from "../../services/productsQuery";
+import type { Product, ProductColor } from "../../types/product";
 
 import { ProductGallery } from "../../components/Product/ProductGallery";
 import { ProductInfo } from "../../components/Product/ProductInfo";
@@ -11,22 +11,42 @@ export function ProductPage() {
   const { slug } = useParams();
   const [searchParams] = useSearchParams();
 
-  const product = getProductBySlug(slug || "");
-
-  if (!product) {
-    return <div>Produto não encontrado</div>;
-  }
-
-  // 🔥 pega cor da URL
-  const urlColor = searchParams.get("color") as ProductColor | null;
-
-  const initialColor =
-    urlColor && product.colors.includes(urlColor)
-      ? urlColor
-      : product.colors[0];
+  const [product, setProduct] = useState<Product | null>(null);
+  const [loading, setLoading] = useState(true);
 
   const [selectedColor, setSelectedColor] =
-    useState<ProductColor>(initialColor);
+    useState<ProductColor | null>(null);
+
+  useEffect(() => {
+    if (!slug) return;
+
+    setLoading(true);
+
+    getProductBySlug(slug).then((found) => {
+      setProduct(found ?? null);
+
+      if (found) {
+        const urlColor = searchParams.get("color") as ProductColor | null;
+        const initialColor =
+          urlColor && found.colors.includes(urlColor)
+            ? urlColor
+            : found.colors[0];
+
+        setSelectedColor(initialColor);
+      }
+
+      setLoading(false);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [slug]);
+
+  if (loading) {
+    return <div className="max-w-7xl mx-auto px-6 py-25">Carregando...</div>;
+  }
+
+  if (!product || !selectedColor) {
+    return <div className="max-w-7xl mx-auto px-6 py-25">Produto não encontrado</div>;
+  }
 
   return (
     <section className="max-w-7xl mx-auto px-6 py-25">

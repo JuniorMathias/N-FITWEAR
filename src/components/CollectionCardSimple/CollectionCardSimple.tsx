@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Product, ProductColor } from "../../types/product";
 import { useNavigate } from "react-router-dom";
 import { getProductImage } from "../../utils/getProductImage";
+import { formatPrice } from "../../utils/formatPrice";
 
 
 interface Props {
@@ -46,7 +47,7 @@ export function CollectionCardSimple({
       </h3>
 
       <h3 className="text-sm uppercase tracking-widest text-primary">
-        R$ {product.price}
+        {formatPrice(product.price)}
       </h3>
     </div>
   );

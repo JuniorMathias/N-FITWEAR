@@ -1,5 +1,5 @@
-import { products } from "../data/products";
+import type { Product } from "../types/product";
 
-export function getAllSizes(): string[] {
+export function getAllSizes(products: Product[]): string[] {
   return [...new Set(products.flatMap((p) => p.sizes))];
-}
+} 

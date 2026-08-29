@@ -58,7 +58,7 @@ export function FinalStep({
     `;
 
     window.open(
-      `https://wa.me/351931751260?text=${encodeURIComponent(
+      `https://wa.me/5585985104972?text=${encodeURIComponent(
         message
       )}`,
       "_blank"

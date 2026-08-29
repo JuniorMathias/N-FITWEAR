@@ -44,7 +44,7 @@ export const footerSections: FooterSection[] = [
       },
       {
         label: "WhatsApp",
-        href: "https://wa.me/351931751260",
+        href: "https://wa.me/5585985104972",
       },
     ],
   },
@@ -58,7 +58,7 @@ export const footerSections: FooterSection[] = [
       },
       {
         icon: FaWhatsapp,
-        href: "https://wa.me/351931751260",
+        href: "https://wa.me/5585985104972",
         label: "WhatsApp",
       },
     ],

@@ -18,11 +18,9 @@ export function SaleProductCard({
 
   const image = getProductImage(product, selectedColor, 1);
 
-  const { oldPrice, newPrice, discount } =
-    getProductPrices(product);
+  const { oldPrice, newPrice, discount } = getProductPrices(product);
 
-  const hasDiscount =
-    showDiscount && product.sale?.active && discount > 0;
+  const hasDiscount = showDiscount && product.sale?.active && discount > 0;
 
   const isProgressive = product.sale?.progressive;
 
@@ -35,7 +33,7 @@ export function SaleProductCard({
             alt={product.name}
             onClick={() =>
               navigate(
-                `/produto/${product.slug}?color=${selectedColor ?? product.colors?.[0]}`
+                `/produto/${product.slug}?color=${selectedColor ?? product.colors?.[0]}`,
               )
             }
             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110 cursor-pointer"
@@ -63,11 +61,13 @@ export function SaleProductCard({
           </p>
 
           <div className="mt-4">
-            {hasDiscount && (
-              <p className="text-sm text-on-surface-variant line-through opacity-60">
-                {formatPrice(oldPrice)}
-              </p>
-            )}
+            <p
+              className={`text-sm text-on-surface-variant line-through opacity-60 ${
+                hasDiscount ? "" : "invisible"
+              }`}
+            >
+              {formatPrice(oldPrice)}
+            </p>
 
             <p className="font-display text-2xl text-primary">
               {formatPrice(newPrice)}

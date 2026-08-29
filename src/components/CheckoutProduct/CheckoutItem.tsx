@@ -1,7 +1,6 @@
 import { FaRegTrashCan } from "react-icons/fa6";
 import { getCartSummary } from "../../utils/cartTotals";
 import { useCart } from "../Cart/CartContext";
-import { getColorLabel } from "../../utils/translations";
 
 export function CheckoutItem({ item }: any) {
   const {
@@ -43,7 +42,7 @@ export function CheckoutItem({ item }: any) {
         </p>
 
         <p className="text-xs text-gray-500">
-          Cor: {getColorLabel(item.color, "pt")} | Tamanho: {item.size}
+          Cor: {item.color} | Tamanho: {item.size}
         </p>
 
         {/* PREÇO */}

@@ -9,8 +9,12 @@ import { ExchangesPage } from "../pages/Replacement/Exchange";
 import { PrivacyPolicyPage } from "../pages/PrivacyPolicy/PrivacyPolicyPage";
 import { Login } from "../pages/Login/Login";
 import { Register } from "../pages/Login/Register";
-import { AddProduct } from "../components/AddProduct/AddProduct";
+import ProductForm from "../components/AddProduct/ProductForm";
+import ProductEditForm from "../components/EditProduct/ProductEditForm";
+import ProductsAdminList from "../components/Admin/ProductsAdminList";
 import { PrivateRoute } from "./privateRoute";
+import DiscountAdminForm from "../components/Admin/DiscountAdminForm";
+import { PublicOnlyRoute } from "./publicOnlyRoute";
 
 export const router = createBrowserRouter([
   {
@@ -46,17 +50,49 @@ export const router = createBrowserRouter([
       },
       {
         path: "/admin/login",
-        element: <Login />,
+        element: (
+          <PublicOnlyRoute>
+            <Login />
+          </PublicOnlyRoute>
+        ),
       },
       {
         path: "/admin/cadastro",
-        element: <Register />,
+        element: (
+          <PublicOnlyRoute>
+            <Register />
+          </PublicOnlyRoute>
+        ),
+      },
+      {
+        path: "/admin/produtos",
+        element: (
+          <PrivateRoute>
+            <ProductsAdminList />
+          </PrivateRoute>
+        ),
       },
       {
         path: "/admin/addproduto",
         element: (
           <PrivateRoute>
-            <AddProduct />
+            <ProductForm />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "/admin/editproduto/:id",
+        element: (
+          <PrivateRoute>
+            <ProductEditForm />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "/admin/descontos",
+        element: (
+          <PrivateRoute>
+            <DiscountAdminForm />
           </PrivateRoute>
         ),
       },

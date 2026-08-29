@@ -37,7 +37,7 @@ export function RegisterForm() {
 
       addToast("Conta criada com sucesso!", "success");
 
-      navigate("/admin/addproduto");
+      navigate("/admin/produtos");
     } catch (error: any) {
       addToast(error.message, "error");
     }

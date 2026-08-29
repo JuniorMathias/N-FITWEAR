@@ -4,13 +4,16 @@ import { CartProvider } from "./components/Cart/CartContext";
 import { ToastProvider } from "./components/ui/Toast/ToastContext";
 
 import { router } from "./routes";
+import { AuthProvider } from "./context/AuthContext";
 
 function App() {
   return (
     <ShopProvider>
       <CartProvider>
         <ToastProvider>
-          <RouterProvider router={router} />
+          <AuthProvider>
+            <RouterProvider router={router} />
+          </AuthProvider>
         </ToastProvider>
       </CartProvider>
     </ShopProvider>

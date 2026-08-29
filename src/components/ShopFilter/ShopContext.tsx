@@ -1,8 +1,11 @@
-import { createContext, useContext, useState } from "react";
-import { products } from "../../data/products";
-import type { ProductColor } from "../../types/product";
+import { createContext, useContext, useEffect, useState } from "react";
+import { useProducts } from "../../hooks/useProducts";
+import type { Product, ProductColor } from "../../types/product";
 
 interface ShopContextType {
+  products: Product[];
+  loading: boolean;
+
   category: string;
   setCategory: (category: string) => void;
 
@@ -28,8 +31,16 @@ export function ShopProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const lowestPrice = Math.min(...products.map((p) => p.price));
-  const highestPrice = Math.max(...products.map((p) => p.price));
+  const { products, loading } = useProducts();
+
+  const lowestPrice =
+    products.length > 0
+      ? Math.min(...products.map((p) => p.price))
+      : 0;
+  const highestPrice =
+    products.length > 0
+      ? Math.max(...products.map((p) => p.price))
+      : 0;
 
   const [category, setCategory] = useState("all");
   const [size, setSize] = useState<string | null>(null);
@@ -37,9 +48,17 @@ export function ShopProvider({
 
   const [maxPrice, setMaxPrice] = useState(highestPrice);
 
+  useEffect(() => {
+    if (highestPrice > 0) setMaxPrice(highestPrice);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [highestPrice]);
+
   return (
     <ShopContext.Provider
       value={{
+        products,
+        loading,
+
         category,
         setCategory,
 

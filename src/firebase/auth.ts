@@ -1,6 +1,7 @@
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
+  signOut,
 } from "firebase/auth";
 
 import {
@@ -47,4 +48,8 @@ export async function loginUser(
   );
 
   return credential.user;
+}
+
+export async function logoutUser() {
+  await signOut(auth);
 }

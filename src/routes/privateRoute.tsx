@@ -1,24 +1,13 @@
+// src/routes/privateRoute.tsx
 import { Navigate } from "react-router-dom";
-import { onAuthStateChanged } from "firebase/auth";
-import { useEffect, useState } from "react";
-import { auth } from "../firebase/config";
+import { useAuth } from "../context/AuthContext";
 
 interface Props {
   children: React.ReactNode;
 }
 
 export function PrivateRoute({ children }: Props) {
-  const [loading, setLoading] = useState(true);
-  const [user, setUser] = useState<any>(null);
-
-  useEffect(() => {
-    const unsub = onAuthStateChanged(auth, (user) => {
-      setUser(user);
-      setLoading(false);
-    });
-
-    return () => unsub();
-  }, []);
+  const { user, loading } = useAuth();
 
   if (loading) return null;
 

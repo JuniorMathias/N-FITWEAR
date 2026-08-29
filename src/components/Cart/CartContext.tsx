@@ -1,11 +1,4 @@
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-} from "react";
-
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 
 import type { Product, ProductColor } from "../../types/product";
 import type { CartItem } from "../../types/cart";
@@ -15,47 +8,31 @@ interface CartContextType {
 
   totalItems: number;
 
-  addItem: (
-    product: Product,
-    color: ProductColor,
-    size: string
-  ) => void;
+  addItem: (product: Product, color: ProductColor, size: string) => void;
 
-  removeItem: (
-    productId: number,
-    color: ProductColor,
-    size: string
-  ) => void;
+  removeItem: (productId: string, color: ProductColor, size: string) => void;
 
   increaseQuantity: (
-    productId: number,
+    productId: string,
     color: ProductColor,
-    size: string
+    size: string,
   ) => void;
 
   decreaseQuantity: (
-    productId: number,
+    productId: string,
     color: ProductColor,
-    size: string
+    size: string,
   ) => void;
 
   clearCart: () => void;
 }
 
-const CartContext =
-  createContext<CartContextType>(
-    {} as CartContextType
-  );
+const CartContext = createContext<CartContextType>({} as CartContextType);
 
 const STORAGE_KEY = "nfitwear-cart";
 
-export function CartProvider({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
- 
-    // carregar carrinho salvo
+export function CartProvider({ children }: { children: React.ReactNode }) {
+  // carregar carrinho salvo
   const [items, setItems] = useState<CartItem[]>(() => {
     if (typeof window === "undefined") return [];
 
@@ -69,23 +46,16 @@ export function CartProvider({
 
   // salvar carrinho
   useEffect(() => {
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(items)
-    );
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
   }, [items]);
 
-  const addItem = (
-    product: Product,
-    color: ProductColor,
-    size: string
-  ) => {
+  const addItem = (product: Product, color: ProductColor, size: string) => {
     setItems((prev) => {
       const existing = prev.find(
         (item) =>
           item.product.id === product.id &&
           item.color === color &&
-          item.size === size
+          item.size === size,
       );
 
       if (existing) {
@@ -95,10 +65,9 @@ export function CartProvider({
           item.size === size
             ? {
                 ...item,
-                quantity:
-                  item.quantity + 1,
+                quantity: item.quantity + 1,
               }
-            : item
+            : item,
         );
       }
 
@@ -115,9 +84,9 @@ export function CartProvider({
   };
 
   const increaseQuantity = (
-    productId: number,
+    productId: string,
     color: ProductColor,
-    size: string
+    size: string,
   ) => {
     setItems((prev) =>
       prev.map((item) =>
@@ -126,18 +95,17 @@ export function CartProvider({
         item.size === size
           ? {
               ...item,
-              quantity:
-                item.quantity + 1,
+              quantity: item.quantity + 1,
             }
-          : item
-      )
+          : item,
+      ),
     );
   };
 
   const decreaseQuantity = (
-    productId: number,
+    productId: string,
     color: ProductColor,
-    size: string
+    size: string,
   ) => {
     setItems((prev) =>
       prev
@@ -147,32 +115,24 @@ export function CartProvider({
           item.size === size
             ? {
                 ...item,
-                quantity:
-                  item.quantity - 1,
+                quantity: item.quantity - 1,
               }
-            : item
+            : item,
         )
-        .filter(
-          (item) => item.quantity > 0
-        )
+        .filter((item) => item.quantity > 0),
     );
   };
 
-  const removeItem = (
-    productId: number,
-    color: ProductColor,
-    size: string
-  ) => {
+  const removeItem = (productId: string, color: ProductColor, size: string) => {
     setItems((prev) =>
       prev.filter(
         (item) =>
           !(
-            item.product.id ===
-              productId &&
+            item.product.id === productId &&
             item.color === color &&
             item.size === size
-          )
-      )
+          ),
+      ),
     );
   };
 
@@ -181,13 +141,8 @@ export function CartProvider({
   };
 
   const totalItems = useMemo(
-    () =>
-      items.reduce(
-        (acc, item) =>
-          acc + item.quantity,
-        0
-      ),
-    [items]
+    () => items.reduce((acc, item) => acc + item.quantity, 0),
+    [items],
   );
 
   return (
