@@ -56,8 +56,8 @@ export default function ProductForm() {
 
   // --- destaque (bestSellerConfig) ---
   const [bestSellerConfig, setBestSellerConfig] = useState<
-    BestSellerConfigItem[]
-  >([]);
+    BestSellerConfigItem[] | null
+  >(null);
 
   // --- estado de envio ---
   const [submitting, setSubmitting] = useState(false);
@@ -105,7 +105,10 @@ export default function ProductForm() {
           delete copy[color];
           return copy;
         });
-        setBestSellerConfig((b) => b.filter((i) => i.color !== color));
+      setBestSellerConfig((b) => {
+  const next = (b ?? []).filter((i) => i.color !== color);
+  return next.length > 0 ? next : null;
+});
       }
       return next;
     });
@@ -183,11 +186,20 @@ export default function ProductForm() {
 
   function toggleBestSellerImage(color: ProductColor, imageIndex: number) {
     setBestSellerConfig((prev) => {
-      const exists = prev.find((i) => i.color === color);
+      const current = prev ?? [];
+
+      const exists = current.find((i) => i.color === color);
+
+      // Clicou novamente na mesma imagem → remove
       if (exists?.imageIndex === imageIndex) {
-        return prev.filter((i) => i.color !== color);
+        const next = current.filter((i) => i.color !== color);
+
+        return next.length > 0 ? next : null;
       }
-      const withoutColor = prev.filter((i) => i.color !== color);
+
+      // Selecionou outra imagem dessa cor
+      const withoutColor = current.filter((i) => i.color !== color);
+
       return [...withoutColor, { color, imageIndex }];
     });
   }
@@ -569,7 +581,7 @@ export default function ProductForm() {
                       key={src}
                       onClick={() => toggleBestSellerImage(color, index)}
                       className={`relative rounded-md overflow-hidden border-2 ${
-                        bestSellerConfig.find(
+                        (bestSellerConfig ?? []).find(
                           (b) => b.color === color && b.imageIndex === index,
                         )
                           ? "border-amber-500"

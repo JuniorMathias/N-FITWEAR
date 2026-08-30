@@ -10,14 +10,9 @@ type Props = {
   setForm: React.Dispatch<any>;
 };
 
-export function ReviewStep({
-  form,
-  items,
-  setStep,
-  setForm,
-}: Props) {
+export function ReviewStep({ form, items, setStep, setForm }: Props) {
   const [payment, setPayment] = useState<"card" | "pix" | null>(
-    form.payment || null
+    form.payment || null,
   );
 
   const selectPayment = (method: "card" | "pix") => {
@@ -37,8 +32,7 @@ export function ReviewStep({
 
   return (
     <div className="animate-fade-up">
-  
-      <SectionTitle title="Revisão do pedido"/>
+      <SectionTitle title="Revisão do pedido" />
 
       {/* ENTREGA */}
       <div className="border rounded-lg p-5 mb-6 mt-4">
@@ -54,9 +48,7 @@ export function ReviewStep({
 
       {/* PAGAMENTO */}
       <div className="mb-6">
-        <h3 className="font-medium mb-3">
-          Forma de pagamento
-        </h3>
+        <h3 className="font-medium mb-3">Forma de pagamento</h3>
 
         <div className="grid grid-cols-2 gap-4">
           <div
@@ -73,6 +65,12 @@ export function ReviewStep({
             ⚡ PIX
           </div>
         </div>
+        {payment === "card" && (
+          <div className="mt-3 rounded-md bg-secondary/20 p-3 text-xs text-neutral">
+            💬 O link para pagamento com cartão será enviado via WhatsApp ao
+            final do pedido.
+          </div>
+        )}
       </div>
 
       {/* ITENS */}

@@ -79,13 +79,13 @@ export default function DiscountAdminForm() {
           >
             <input
               className="border rounded px-2 py-1 min-w-0 flex-1"
-              placeholder="Ex: 20"
+              placeholder="Ex: Total de desconto"
               value={tier.percent}
               onChange={(e) => updateTier(tier.id, "percent", e.target.value)}
             />
             <input
               className="border rounded px-2 py-1 min-w-0 flex-1"
-              placeholder="Ex: 10"
+              placeholder="Ex: Quantidade de peças"
               value={tier.qty}
               onChange={(e) => updateTier(tier.id, "qty", e.target.value)}
             />

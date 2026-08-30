@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 export function HeroContent() {
   return (
     <div className="flex h-1/2 w-full items-center justify-center bg-secondary px-8 md:h-full md:w-1/2 md:px-20">
@@ -10,9 +12,10 @@ export function HeroContent() {
           Elegância que acompanha seu ritmo.
         </p>
 
-        <button className="btn-shine bg-primary px-12 py-5 text-xs font-bold tracking-[3px] text-white">
-          SHOP NOW
-        </button>
+        <Link
+          to="/shop" className="btn-shine bg-primary px-12 py-5 text-xs font-bold tracking-[3px] text-white">
+          SHOP NOW 
+        </Link>
       </div>
     </div>
   );

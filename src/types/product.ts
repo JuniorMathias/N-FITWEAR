@@ -88,8 +88,8 @@ export interface Product {
 
   gallery: ProductImageGroup[];
 
-  bestSellerConfig?: BestSellerConfigItem[];
-
+  bestSellerConfig?: BestSellerConfigItem[] | null;
+  
   sale: {
     active: boolean;
     percentage: number;

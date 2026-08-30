@@ -21,14 +21,8 @@ export function FinalCheckout() {
     number: "",
   });
 
-  const total = items.reduce(
-    (acc, item) =>
-      acc + item.product.price * item.quantity,
-    0
-  );
-
   return (
-    <main className="max-w-5xl mx-auto pt-32 px-6 pb-20">
+    <main className="max-w-5xl mx-auto px-6 pb-20">
       <CheckoutProgress step={step} />
 
       <div className="mt-10">

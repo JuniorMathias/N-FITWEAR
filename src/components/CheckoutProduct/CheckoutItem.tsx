@@ -1,45 +1,39 @@
+import { useEffect, useState } from "react";
 import { FaRegTrashCan } from "react-icons/fa6";
 import { getCartSummary } from "../../utils/cartTotals";
+import { getDiscounts } from "../../services/discountService";
+import type { DiscountTier } from "../../types/discount";
 import { useCart } from "../Cart/CartContext";
 
 export function CheckoutItem({ item }: any) {
-  const {
-    items,
-    increaseQuantity,
-    decreaseQuantity,
-    removeItem,
-  } = useCart();
+  const { items, increaseQuantity, decreaseQuantity, removeItem } = useCart();
 
-  const image =
-    item.product.gallery.find(
-      (g: any) => g.color === item.color
-    )?.images?.[0];
+  const [tiers, setTiers] = useState<DiscountTier[]>([]);
 
-  const summary = getCartSummary(items);
+  useEffect(() => {
+    getDiscounts().then(setTiers);
+  }, []);
 
-  const originalPrice =
-    item.product.price * item.quantity;
+  const image = item.product.gallery.find((g: any) => g.color === item.color)
+    ?.images?.[0];
+
+  const summary = getCartSummary(items, tiers);
+
+  const originalPrice = item.product.price * item.quantity;
 
   const hasProgressiveDiscount =
     item.product.sale?.active &&
     item.product.sale?.progressive &&
     summary.discountRate > 0;
 
-  const discountedPrice =
-    originalPrice *
-    (1 - summary.discountRate);
+  const discountedPrice = originalPrice * (1 - summary.discountRate);
 
   return (
     <div className="flex gap-4 border-b py-4">
-      <img
-        src={image}
-        className="w-16 h-16 rounded-md object-cover border"
-      />
+      <img src={image} className="w-16 h-16 rounded-md object-cover border" />
 
       <div className="flex-1">
-        <p className="font-medium">
-          {item.product.name}
-        </p>
+        <p className="font-medium">{item.product.name}</p>
 
         <p className="text-xs text-gray-500">
           Cor: {item.color} | Tamanho: {item.size}
@@ -62,9 +56,7 @@ export function CheckoutItem({ item }: any) {
               </p>
             </>
           ) : (
-            <p className="text-xs">
-              R$ {originalPrice.toFixed(2)}
-            </p>
+            <p className="text-xs">R$ {originalPrice.toFixed(2)}</p>
           )}
         </div>
 
@@ -72,11 +64,7 @@ export function CheckoutItem({ item }: any) {
         <div className="flex items-center gap-2 mt-2">
           <button
             onClick={() =>
-              decreaseQuantity(
-                item.product.id,
-                item.color,
-                item.size
-              )
+              decreaseQuantity(item.product.id, item.color, item.size)
             }
             className="px-2 border"
           >
@@ -87,11 +75,7 @@ export function CheckoutItem({ item }: any) {
 
           <button
             onClick={() =>
-              increaseQuantity(
-                item.product.id,
-                item.color,
-                item.size
-              )
+              increaseQuantity(item.product.id, item.color, item.size)
             }
             className="px-2 border"
           >
@@ -99,13 +83,7 @@ export function CheckoutItem({ item }: any) {
           </button>
 
           <button
-            onClick={() =>
-              removeItem(
-                item.product.id,
-                item.color,
-                item.size
-              )
-            }
+            onClick={() => removeItem(item.product.id, item.color, item.size)}
             className="text-red-500 text-xs ml-3 cursor-pointer"
           >
             <FaRegTrashCan />

@@ -1,6 +1,12 @@
-export function getProgressiveDiscount(totalItems: number) {
-  if (totalItems >= 10) return 0.4; // 40%
-  if (totalItems >= 6) return 0.3;  // 30%
-  //if (totalItems >= 3) return 0.15; // opcional
-  return 0;
+import type { DiscountTier } from "../types/discount";
+
+export function getProgressiveDiscount(
+  totalItems: number,
+  tiers: DiscountTier[] = []   // fallback pra não quebrar
+) {
+  const applicable = tiers
+    .filter((tier) => totalItems >= Number(tier.qty))
+    .sort((a, b) => Number(b.qty) - Number(a.qty))[0];
+
+  return applicable ? Number(applicable.percent) / 100 : 0;
 }

@@ -18,8 +18,9 @@ export function CollectionCardSimple({
 }: Props) {
   const image = getProductImage( product, color, imageIndex );
 
-  const [selectedColor, setSelectedColor] =
+  const [selectedColor] =
       useState<ProductColor>(color);
+    
   const navigate = useNavigate();
 
   return (

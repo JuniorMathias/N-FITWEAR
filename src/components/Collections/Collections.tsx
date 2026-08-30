@@ -84,7 +84,7 @@ export function Collections() {
   }, []);
 
   return (
-    <section className="py-10 overflow-hidden">
+    <section className="py-10 overflow-hidden ">
 
       <div className="mx-auto px-8 md:px-16">
 
