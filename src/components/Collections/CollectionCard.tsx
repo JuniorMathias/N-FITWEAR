@@ -60,6 +60,7 @@ export function CollectionCard({
         colors={product.colors}
         selectedColor={selectedColor}
         onSelect={setSelectedColor}
+        stock={product.stock}
       />
     </div>
   );

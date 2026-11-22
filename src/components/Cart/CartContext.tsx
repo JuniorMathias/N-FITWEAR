@@ -8,9 +8,18 @@ interface CartContextType {
 
   totalItems: number;
 
-  addItem: (product: Product, color: ProductColor, size: string) => void;
+  addItem: (
+    product: Product,
+    color: ProductColor,
+    size: string | null,
+    price: number,
+  ) => void;
 
-  removeItem: (productId: string, color: ProductColor, size: string) => void;
+  removeItem: (
+    productId: string,
+    color: ProductColor,
+    size: string,
+  ) => void;
 
   increaseQuantity: (
     productId: string,
@@ -31,25 +40,35 @@ const CartContext = createContext<CartContextType>({} as CartContextType);
 
 const STORAGE_KEY = "nfitwear-cart";
 
-export function CartProvider({ children }: { children: React.ReactNode }) {
-  // carregar carrinho salvo
+export function CartProvider({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  // Carregar carrinho salvo
   const [items, setItems] = useState<CartItem[]>(() => {
     if (typeof window === "undefined") return [];
 
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
+
       return stored ? JSON.parse(stored) : [];
     } catch {
       return [];
     }
   });
 
-  // salvar carrinho
+  // Salvar carrinho
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
   }, [items]);
 
-  const addItem = (product: Product, color: ProductColor, size: string) => {
+  const addItem = (
+    product: Product,
+    color: ProductColor,
+    size: string | null,
+    price: number,
+  ) => {
     setItems((prev) => {
       const existing = prev.find(
         (item) =>
@@ -58,6 +77,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
           item.size === size,
       );
 
+      // Produto já existe no carrinho
       if (existing) {
         return prev.map((item) =>
           item.product.id === product.id &&
@@ -71,12 +91,14 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         );
       }
 
+      // Novo produto
       return [
         ...prev,
         {
           product,
           color,
           size,
+          price,
           quantity: 1,
         },
       ];
@@ -123,7 +145,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     );
   };
 
-  const removeItem = (productId: string, color: ProductColor, size: string) => {
+  const removeItem = (
+    productId: string,
+    color: ProductColor,
+    size: string,
+  ) => {
     setItems((prev) =>
       prev.filter(
         (item) =>

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useCart } from "../../components/Cart/CartContext";
+import type { Coupon } from "../../types/coupon";
 
 import { CheckoutProgress } from "./CheckoutProgress";
 
@@ -12,6 +13,7 @@ export function FinalCheckout() {
   const { items } = useCart();
 
   const [step, setStep] = useState(0);
+  const [coupon, setCoupon] = useState<Coupon | null>(null);
 
   const [form, setForm] = useState({
     name: "",
@@ -30,15 +32,13 @@ export function FinalCheckout() {
           <CartStep
             items={items}
             setStep={setStep}
+            coupon={coupon}
+            setCoupon={setCoupon}
           />
         )}
 
         {step === 1 && (
-          <AddressStep
-            form={form}
-            setForm={setForm}
-            setStep={setStep}
-          />
+          <AddressStep form={form} setForm={setForm} setStep={setStep} />
         )}
 
         {step === 2 && (
@@ -47,6 +47,7 @@ export function FinalCheckout() {
             items={items}
             setStep={setStep}
             setForm={setForm}
+            coupon={coupon}
           />
         )}
 
@@ -55,6 +56,7 @@ export function FinalCheckout() {
             form={form}
             items={items}
             setStep={setStep}
+            coupon={coupon}
           />
         )}
       </div>

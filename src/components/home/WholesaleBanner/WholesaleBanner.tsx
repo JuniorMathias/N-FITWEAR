@@ -1,7 +1,28 @@
+import { useEffect, useState } from "react";
+
 import { FadeUp } from "../../ui/FadeUp/FadeUp";
 import { DiscountCard } from "./DiscountCard";
 
+import type { DiscountTier } from "../../../types/discount";
+import { getDiscounts } from "../../../services/discountService";
+
 export function WholesaleBanner() {
+  const [discounts, setDiscounts] = useState<DiscountTier[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    getDiscounts()
+      .then(setDiscounts)
+      .catch((error) => {
+        console.error("Erro ao buscar descontos:", error);
+      })
+      .finally(() => setLoading(false));
+  }, []);
+
+  if (loading || discounts.length === 0) {
+    return null;
+  }
+
   return (
     <section className="border-b border-tertiary bg-tertiary/20 py-8 md:py-14">
       <FadeUp delay={200}>
@@ -17,17 +38,21 @@ export function WholesaleBanner() {
             </h2>
 
             <div className="flex items-center gap-6 sm:gap-10">
-              <DiscountCard
-                percentage="30% OFF"
-                quantity="6+ PEÇAS"
-              />
+              {discounts.map((item, index) => (
+                <div
+                  key={item.id}
+                  className="flex items-center gap-6 sm:gap-10"
+                >
+                  <DiscountCard
+                    percentage={`${item.percent}% OFF`}
+                    quantity={`${item.qty}+ PEÇAS`}
+                  />
 
-              <div className="h-10 w-px bg-tertiary" />
-
-              <DiscountCard
-                percentage="40% OFF"
-                quantity="10+ PEÇAS"
-              />
+                  {index < discounts.length - 1 && (
+                    <div className="h-10 w-px bg-tertiary" />
+                  )}
+                </div>
+              ))}
             </div>
           </div>
         </div>

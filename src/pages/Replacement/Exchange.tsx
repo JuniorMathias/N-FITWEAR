@@ -1,6 +1,6 @@
 export function ExchangesPage() {
   return (
-    <main className="pt-32 pb-20 px-6 md:px-12 max-w-5xl mx-auto">
+    <main className="pt-10 pb-20 px-6 md:px-12 max-w-5xl mx-auto">
       {/* Header */}
       <section className="mb-16">
         <h1 className="font-display text-4xl md:text-6xl text-primary mb-4">

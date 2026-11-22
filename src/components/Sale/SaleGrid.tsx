@@ -3,10 +3,15 @@ import { SaleProductCard } from "./SaleProductCard";
 
 export function SaleGrid() {
   const { products, loading } = useProducts();
-  const saleProducts = products.slice(0, 3);
+
+  const saleProducts = products.filter((p) => p.sale?.active);
 
   if (loading) {
     return <p className="text-sm opacity-70">Carregando produtos...</p>;
+  }
+
+  if (saleProducts.length === 0) {
+    return null;
   }
 
   return (

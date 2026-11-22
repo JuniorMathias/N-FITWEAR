@@ -15,6 +15,8 @@ import ProductsAdminList from "../components/Admin/ProductsAdminList";
 import { PrivateRoute } from "./privateRoute";
 import DiscountAdminForm from "../components/Admin/DiscountAdminForm";
 import { PublicOnlyRoute } from "./publicOnlyRoute";
+import { Atacado } from "../pages/Atacado/Atacado";
+import { CouponPage } from "../pages/Coupon/CouponPage";
 
 export const router = createBrowserRouter([
   {
@@ -47,6 +49,10 @@ export const router = createBrowserRouter([
       {
         path: "/privacidade",
         element: <PrivacyPolicyPage />,
+      },
+      {
+        path: "/atacado",
+        element: <Atacado />,
       },
       {
         path: "/admin/login",
@@ -93,6 +99,14 @@ export const router = createBrowserRouter([
         element: (
           <PrivateRoute>
             <DiscountAdminForm />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "/admin/cupom",
+        element: (
+          <PrivateRoute>
+            <CouponPage />
           </PrivateRoute>
         ),
       },

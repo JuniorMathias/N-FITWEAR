@@ -11,7 +11,11 @@ import type {
   BestSellerConfigItem,
   ProductImageGroup,
 } from "../../types/product";
-import { addCategoryOption, addColorOption, getProductOptions } from "../../services/productOptionsService";
+import {
+  addCategoryOption,
+  addColorOption,
+  getProductOptions,
+} from "../../services/productOptionsService";
 
 const DEFAULT_SIZES = ["P", "M", "G", "GG"];
 
@@ -30,6 +34,10 @@ export default function ProductEditForm() {
   const [customCategory, setCustomCategory] = useState("");
   const [price, setPrice] = useState("");
   const [featured, setFeatured] = useState(false);
+  const [titles, setTitles] = useState<string[]>([]);
+  const [customTitle, setCustomTitle] = useState("");
+  const [subtitles, setSubtitles] = useState<string[]>([]);
+  const [customSubtitle, setCustomSubtitle] = useState("");
 
   // --- cores e tamanhos ---
   const [colors, setColors] = useState<ProductColor[]>([]);
@@ -98,6 +106,8 @@ export default function ProductEditForm() {
   function hydrateForm(product: Product) {
     setName(product.name);
     setSlug(product.slug);
+    setTitles(product.titles ?? []);
+    setSubtitles(product.subtitles ?? []);
 
     if (availableCategories.includes(product.category)) {
       setCategory(product.category);
@@ -118,6 +128,28 @@ export default function ProductEditForm() {
     );
     setSaleProgressive(product.sale?.progressive ?? false);
     setBestSellerConfig(product.bestSellerConfig ?? []);
+  }
+
+  function addTitle() {
+    const trimmed = customTitle.trim();
+    if (!trimmed) return;
+    setTitles((prev) => [...prev, trimmed]);
+    setCustomTitle("");
+  }
+
+  function removeTitle(index: number) {
+    setTitles((prev) => prev.filter((_, i) => i !== index));
+  }
+
+  function addSubtitle() {
+    const trimmed = customSubtitle.trim();
+    if (!trimmed) return;
+    setSubtitles((prev) => [...prev, trimmed]);
+    setCustomSubtitle("");
+  }
+
+  function removeSubtitle(index: number) {
+    setSubtitles((prev) => prev.filter((_, i) => i !== index));
   }
 
   function toggleColor(color: ProductColor) {
@@ -182,7 +214,7 @@ export default function ProductEditForm() {
     setCategory(trimmed);
     setCustomCategory("");
   }
-function addCustomSize() {
+  function addCustomSize() {
     const value = customSize.trim().toUpperCase();
     if (value && !sizes.includes(value)) {
       setSizes((prev) => [...prev, value]);
@@ -264,6 +296,8 @@ function addCustomSize() {
         name: name.trim(),
         slug: slug.trim(),
         category: finalCategory,
+        titles: titles.length > 0 ? titles : undefined,
+        subtitles: subtitles.length > 0 ? subtitles : undefined,
         price: Number(price),
         sizes,
         colors,
@@ -472,6 +506,90 @@ function addCustomSize() {
           />
           Produto em destaque (featured)
         </label>
+
+        <div>
+          <label className="block text-sm font-medium text-neutral-700 mb-1">
+            Título de destaque (opcional)
+          </label>
+          <input
+            type="text"
+            value={customTitle}
+            onChange={(e) => setCustomTitle(e.target.value)}
+            className="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-900"
+            placeholder="Ex: Peça exclusiva da coleção"
+          />
+          <button
+            type="button"
+            onClick={addTitle}
+            className="px-4 py-2 rounded-lg bg-neutral-100 text-neutral-700 text-sm hover:bg-neutral-200"
+          >
+            Adicionar
+          </button>
+        </div>
+
+        {titles.length > 0 && (
+          <ul className="mt-2 space-y-2">
+            {titles.map((t, index) => (
+              <li
+                key={index}
+                className="flex items-start justify-between gap-2 rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-2 text-sm text-neutral-700"
+              >
+                <span>{t}</span>
+                <button
+                  type="button"
+                  onClick={() => removeTitle(index)}
+                  className="text-neutral-400 hover:text-red-600 text-xs shrink-0"
+                  title="Remover título"
+                >
+                  ✕
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <div>
+          <label className="block text-sm font-medium text-neutral-700 mb-1">
+            Subtítulos (opcional, pode adicionar vários)
+          </label>
+          <div className="flex gap-2">
+            <textarea
+              value={customSubtitle}
+              onChange={(e) => setCustomSubtitle(e.target.value)}
+              rows={2}
+              className="flex-1 rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-900"
+              placeholder="Escreva um subtítulo/parágrafo e clique em Adicionar"
+            />
+            <button
+              type="button"
+              onClick={addSubtitle}
+              className="px-4 py-2 rounded-lg bg-neutral-100 text-neutral-700 text-sm hover:bg-neutral-200 self-start"
+            >
+              Adicionar
+            </button>
+          </div>
+
+          {subtitles.length > 0 && (
+            <ul className="mt-2 space-y-2">
+              {subtitles.map((sub, index) => (
+                <li
+                  key={index}
+                  className="flex items-start justify-between gap-2 rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-2 text-sm text-neutral-700"
+                >
+                  <span>{sub}</span>
+                  <button
+                    type="button"
+                    onClick={() => removeSubtitle(index)}
+                    className="text-neutral-400 hover:text-red-600 text-xs shrink-0"
+                    title="Remover subtítulo"
+                  >
+                    ✕
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </section>
 
       {/* --- Cores --- */}

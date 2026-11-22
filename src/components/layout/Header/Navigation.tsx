@@ -8,6 +8,8 @@ import { CartModal } from "../../Cart/CartModal";
 import { useAuth } from "../../../context/AuthContext";
 import { logoutUser } from "../../../firebase/auth";
 
+import logo from "../../../assets/logo/logo-nfitwear.png";
+
 export function Navigation() {
   const { totalItems } = useCart();
   const { user } = useAuth();
@@ -25,9 +27,13 @@ export function Navigation() {
         <nav className="flex h-[72px] items-center justify-between">
           <Link
             to="/"
-            className="shrink-0 text-xl font-semibold tracking-tight"
+            className="shrink-0 flex items-center"
           >
-            N · FITWEAR
+            <img
+              src={logo}
+              alt="N Fitwear"
+              className="h-10 w-auto object-contain"
+            />
           </Link>
 
           <div className="flex items-center gap-3 md:gap-10">

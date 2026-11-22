@@ -52,7 +52,7 @@ export function SaleProductCard({
         </div>
 
         <div className="p-5">
-          <h3 className="font-display text-lg text-primary line-clamp-2">
+          <h3 className="font-display text-lg text-primary line-clamp-2 min-h-[3.5rem]">
             {product.name.toUpperCase()}
           </h3>
 

@@ -17,7 +17,7 @@ export function BestSellers() {
     <section className="py-10 overflow-hidden bg-tertiary/20">
       <div className="mx-auto px-8 md:px-16">
         <div className="flex justify-between items-end mb-16">
-          <SectionTitle title="Mais Vendidos" />
+          <SectionTitle title="BEST SELLERS" />
         </div>
 
         {loading ? (

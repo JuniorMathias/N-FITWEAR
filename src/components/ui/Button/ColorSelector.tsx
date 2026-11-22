@@ -5,16 +5,28 @@ interface Props {
   colors: ProductColor[];
   selectedColor: ProductColor | null;
   onSelect: (color: ProductColor) => void;
+  stock?: Partial<Record<ProductColor, Record<string, number>>>;
 }
 
 export function ColorSelector({
   colors,
   selectedColor,
   onSelect,
+  stock,
 }: Props) {
+  const availableColors = colors.filter((color) => {
+    const colorStock = stock?.[color];
+
+    if (!colorStock) return false;
+
+    return Object.values(colorStock).some(
+      (quantity) => quantity > 0,
+    );
+  });
+
   return (
     <div className="flex gap-2 mt-3">
-      {colors.map((color) => (
+      {availableColors.map((color) => (
         <button
           key={color}
           type="button"

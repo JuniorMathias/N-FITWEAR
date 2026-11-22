@@ -21,13 +21,8 @@ export const footerSections: FooterSection[] = [
     title: "EXPLORAR",
     links: [
       {
-        label: "Novidades"
-      },
-      {
         label: "Atacado",
-      },
-      {
-        label: "Best Sellers",
+        href: "/atacado",
       },
     ],
   },

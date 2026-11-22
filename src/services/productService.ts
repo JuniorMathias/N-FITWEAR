@@ -90,6 +90,8 @@ interface CreateProductInput {
   name: string;
   slug: string;
   category: string;
+  titles?: string[];
+  subtitles?: string[];
   price: number;
   sizes: string[];
   colors: ProductColor[];
@@ -136,6 +138,8 @@ interface UpdateProductInput {
   name: string;
   slug: string;
   category: string;
+  titles?: string[];
+  subtitles?: string[];
   price: number;
   sizes: string[];
   colors: ProductColor[];
@@ -143,9 +147,7 @@ interface UpdateProductInput {
   stock: ProductStock;
   sale: Product["sale"];
   bestSellerConfig?: Product["bestSellerConfig"];
-  /** imagens já existentes que devem ser mantidas (o que o usuário não removeu na tela) */
   existingGallery: ProductImageGroup[];
-  /** novas imagens escolhidas nesta edição, organizadas por cor */
   imagesByColor: ImagesByColor;
 }
 

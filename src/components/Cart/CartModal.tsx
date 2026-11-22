@@ -84,7 +84,7 @@ export function CartModal({ open, onClose }: CartModalProps) {
                         decreaseQuantity(
                           item.product.id,
                           item.color,
-                          item.size
+                          item.size ?? ""
                         )
                       }
                     >
@@ -101,7 +101,7 @@ export function CartModal({ open, onClose }: CartModalProps) {
                         increaseQuantity(
                           item.product.id,
                           item.color,
-                          item.size
+                          item.size ?? ""
                         )
                       }
                     >
@@ -116,7 +116,7 @@ export function CartModal({ open, onClose }: CartModalProps) {
                     removeItem(
                       item.product.id,
                       item.color,
-                      item.size
+                      item.size ?? ""
                     )
                   }
                   className="text-xs text-red-500 cursor-pointer"

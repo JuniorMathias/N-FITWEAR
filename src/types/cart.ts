@@ -6,6 +6,7 @@ import type {
 export interface CartItem {
   product: Product;
   color: ProductColor;
-  size: string;
+  size: string | null;
+  price: number;
   quantity: number;
 }

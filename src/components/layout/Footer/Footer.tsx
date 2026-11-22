@@ -1,4 +1,5 @@
 import { footerSections } from "./footer.constants";
+import logo from "../../../assets/logo/logo-nfitwear.png";
 
 export function Footer() {
   return (
@@ -6,9 +7,11 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-6 md:grid-cols-4">
         {/* Marca */}
         <div className="space-y-6">
-          <h2 className="font-display text-3xl">
-            N·FITWEAR
-          </h2>
+          <img
+              src={logo}
+              alt="N Fitwear"
+              className="h-20 w-auto object-contain"
+            />
         </div>
 
         {/* Seções */}

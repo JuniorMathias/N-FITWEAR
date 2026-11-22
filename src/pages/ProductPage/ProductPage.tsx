@@ -6,6 +6,7 @@ import type { Product, ProductColor } from "../../types/product";
 
 import { ProductGallery } from "../../components/Product/ProductGallery";
 import { ProductInfo } from "../../components/Product/ProductInfo";
+import ProductTitleBlock from "../../components/Product/ProductTitleBlock";
 
 export function ProductPage() {
   const { slug } = useParams();
@@ -64,6 +65,7 @@ export function ProductPage() {
         />
 
       </div>
+      <ProductTitleBlock product={product} />
     </section>
   );
 }

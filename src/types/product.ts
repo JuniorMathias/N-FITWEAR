@@ -76,20 +76,17 @@ export interface Product {
   name: string;
   category: ProductCategory;
 
+  titles?: string[];
+  subtitles?: string[];
+
   price: number;
-
   sizes: string[];
-
   colors: ProductColor[];
-
   quantity: number;
-
   stock: ProductStock;
-
   gallery: ProductImageGroup[];
-
   bestSellerConfig?: BestSellerConfigItem[] | null;
-  
+
   sale: {
     active: boolean;
     percentage: number;
