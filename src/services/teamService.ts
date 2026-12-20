@@ -24,7 +24,19 @@ export interface TeamMember {
 
 export function subscribeToTeam(onChange: (list: TeamMember[]) => void): Unsubscribe {
   return onSnapshot(query(collection(db, "users"), where("user", "==", "admin")), (snap) =>
-    onChange(snap.docs.map((d) => ({ uid: d.id, ...(d.data() as Omit<TeamMember, "uid">) })))
+    onChange(
+      snap.docs.map((d) => {
+        // Documentos criados à mão no console podem não ter nome nem e-mail
+        const data = d.data() as Partial<TeamMember>;
+        return {
+          uid: d.id,
+          firstName: typeof data.firstName === "string" ? data.firstName : "",
+          lastName: typeof data.lastName === "string" ? data.lastName : "",
+          email: typeof data.email === "string" ? data.email : "",
+          user: typeof data.user === "string" ? data.user : "",
+        };
+      })
+    )
   );
 }
 

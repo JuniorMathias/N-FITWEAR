@@ -28,7 +28,12 @@ export default function TeamAdmin() {
   const { user } = useAuth();
   const { addToast } = useToast();
   const [team, setTeam] = useState<TeamMember[] | null>(null);
-  const [form, setForm] = useState({ firstName: "", lastName: "", email: "", password: "" });
+  const [form, setForm] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    password: "",
+  });
   const [saving, setSaving] = useState(false);
 
   useEffect(() => subscribeToTeam(setTeam), []);
@@ -57,7 +62,12 @@ export default function TeamAdmin() {
   }
 
   async function revoke(member: TeamMember) {
-    if (!window.confirm(`Tirar o acesso de ${member.firstName || member.email} ao painel?`)) return;
+    if (
+      !window.confirm(
+        `Tirar o acesso de ${member.firstName || member.email || "esta pessoa"} ao painel?`
+      )
+    )
+      return;
     try {
       await revokeTeamMember(member.uid);
       addToast("Acesso removido.", "success");
@@ -83,38 +93,47 @@ export default function TeamAdmin() {
             <p className="text-sm text-neutral">Carregando...</p>
           ) : (
             <ul className="flex flex-col">
-              {team.map((m) => (
-                <li
-                  key={m.uid}
-                  className="flex items-center justify-between gap-4 border-b border-tertiary/60 py-3 last:border-0"
-                >
-                  <div className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold uppercase text-secondary">
-                      {(m.firstName || m.email).charAt(0)}
-                    </span>
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-medium">
-                        {[m.firstName, m.lastName].filter(Boolean).join(" ") || "Sem nome"}
-                        {m.uid === user?.uid && (
-                          <span className="ml-2 rounded-full bg-secondary px-2 py-0.5 text-[11px] text-neutral">
-                            você
-                          </span>
-                        )}
-                      </p>
-                      <p className="truncate text-xs text-neutral">{m.email}</p>
+              {team.map((member) => {
+                // Se o documento não tiver e-mail, usa o da própria conta logada
+                const m =
+                  member.uid === user?.uid && !member.email
+                    ? { ...member, email: user?.email ?? "" }
+                    : member;
+                return (
+                  <li
+                    key={m.uid}
+                    className="flex items-center justify-between gap-4 border-b border-tertiary/60 py-3 last:border-0"
+                  >
+                    <div className="flex min-w-0 items-center gap-3">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold uppercase text-secondary">
+                        {(m.firstName || m.email || "?").charAt(0)}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-medium">
+                          {[m.firstName, m.lastName].filter(Boolean).join(" ") || "Sem nome"}
+                          {m.uid === user?.uid && (
+                            <span className="ml-2 rounded-full bg-secondary px-2 py-0.5 text-[11px] text-neutral">
+                              você
+                            </span>
+                          )}
+                        </p>
+                        <p className="truncate text-xs text-neutral">
+                          {m.email || "E-mail não cadastrado"}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                  {m.uid !== user?.uid && (
-                    <button
-                      type="button"
-                      onClick={() => revoke(m)}
-                      className="cursor-pointer rounded-lg border border-tertiary px-3 py-1.5 text-xs text-red-700 transition hover:border-red-700"
-                    >
-                      Remover acesso
-                    </button>
-                  )}
-                </li>
-              ))}
+                    {m.uid !== user?.uid && (
+                      <button
+                        type="button"
+                        onClick={() => revoke(m)}
+                        className="cursor-pointer rounded-lg border border-tertiary px-3 py-1.5 text-xs text-red-700 transition hover:border-red-700"
+                      >
+                        Remover acesso
+                      </button>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           )}
         </section>
@@ -132,21 +151,43 @@ export default function TeamAdmin() {
           <div className="grid grid-cols-2 gap-3">
             <label className="flex flex-col gap-1.5">
               <span className="text-xs font-medium text-neutral">Nome</span>
-              <input className={inputClass} value={form.firstName} onChange={(e) => setForm({ ...form, firstName: e.target.value })} />
+              <input
+                className={inputClass}
+                value={form.firstName}
+                onChange={(e) => setForm({ ...form, firstName: e.target.value })}
+              />
             </label>
             <label className="flex flex-col gap-1.5">
               <span className="text-xs font-medium text-neutral">Sobrenome</span>
-              <input className={inputClass} value={form.lastName} onChange={(e) => setForm({ ...form, lastName: e.target.value })} />
+              <input
+                className={inputClass}
+                value={form.lastName}
+                onChange={(e) => setForm({ ...form, lastName: e.target.value })}
+              />
             </label>
           </div>
           <label className="flex flex-col gap-1.5">
             <span className="text-xs font-medium text-neutral">E-mail</span>
-            <input type="email" className={inputClass} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} autoComplete="off" />
+            <input
+              type="email"
+              className={inputClass}
+              value={form.email}
+              onChange={(e) => setForm({ ...form, email: e.target.value })}
+              autoComplete="off"
+            />
           </label>
           <label className="flex flex-col gap-1.5">
             <span className="text-xs font-medium text-neutral">Senha provisória</span>
-            <input type="text" className={inputClass} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} autoComplete="new-password" />
-            <span className="text-xs text-neutral">Mínimo de 6 caracteres. Envie para a pessoa por um canal seguro.</span>
+            <input
+              type="text"
+              className={inputClass}
+              value={form.password}
+              onChange={(e) => setForm({ ...form, password: e.target.value })}
+              autoComplete="new-password"
+            />
+            <span className="text-xs text-neutral">
+              Mínimo de 6 caracteres. Envie para a pessoa por um canal seguro.
+            </span>
           </label>
           <button
             type="submit"
