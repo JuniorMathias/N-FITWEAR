@@ -34,5 +34,7 @@ dist-ssr
 # Generated files
 *.zip
 
-# Package lock
-package-lock.json
+# Segredos do envio de e-mail (ficam só na HostGator, fora da public_html)
+nfitwear-config.php
+*conta-servico*.json
+*-firebase-adminsdk-*.json

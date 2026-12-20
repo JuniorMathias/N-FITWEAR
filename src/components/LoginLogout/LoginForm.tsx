@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 import { FormButton } from "../ui/Button/FormButton";
 import { FormInput } from "../ui/Form/FormInput";
@@ -45,14 +45,8 @@ export function LoginForm() {
 
       <FormButton>Entrar</FormButton>
 
-      <p className="text-center">
-        Não tem cadastro?{" "}
-        <Link
-          to="/admin/cadastro"
-          className="font-semibold text-primary"
-        >
-          Criar Conta
-        </Link>
+      <p className="text-center text-sm text-neutral">
+        Acesso exclusivo da equipe. Para ter uma conta, peça a um administrador.
       </p>
     </form>
   );

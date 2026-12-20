@@ -3,17 +3,21 @@ import type { Product, ProductColor } from "../../types/product";
 import { useNavigate } from "react-router-dom";
 import { getProductImage } from "../../utils/getProductImage";
 import { formatPrice, getProductPrices } from "../../utils/formatPrice";
+import { LowStockBadge } from "../ui/LowStockBadge/LowStockBadge";
 
 interface Props {
   product: Product;
   color: ProductColor;
   imageIndex?: number;
+  /** mostra o selo "última peça" quando algum tamanho tem só 1 unidade */
+  showLowStock?: boolean;
 }
 
 export function CollectionCardSimple({
   product,
   color,
   imageIndex = 0,
+  showLowStock = false,
 }: Props) {
   const image = getProductImage(product, color, imageIndex);
 
@@ -31,7 +35,7 @@ export function CollectionCardSimple({
         onClick={() =>
           navigate(`/produto/${product.slug}?color=${selectedColor}`)
         }
-        className="aspect-[3/4] overflow-hidden rounded-lg mb-4 bg-tertiary"
+        className="relative aspect-[3/4] overflow-hidden rounded-lg mb-4 bg-tertiary"
       >
         <img
           src={image}
@@ -42,6 +46,8 @@ export function CollectionCardSimple({
             group-hover:scale-110 cursor-pointer
           "
         />
+
+        {showLowStock && <LowStockBadge product={product} color={color} />}
       </div>
 
       <h3 className="text-sm uppercase tracking-widest text-primary mt-4">

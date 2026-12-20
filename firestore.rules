@@ -1,0 +1,89 @@
+rules_version = '2';
+
+// Regras completas do Firestore da N·Fitwear.
+// Cole este arquivo inteiro em: Console do Firebase › Firestore Database › Regras › Publicar.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- Quem é admin ----------
+    // Admin = conta com o documento users/{uid} e o campo user == "admin".
+    // Novas contas da equipe são criadas no painel em Configurações › Equipe.
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.user == "admin";
+    }
+
+    match /users/{uid} {
+      // Cada pessoa lê o próprio perfil (o painel confere se é admin); admin lê todos.
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      // Só admin cria contas, muda permissões ou remove acesso.
+      allow create, update, delete: if isAdmin();
+    }
+
+    // ---------- Catálogo (o site lê, só admin altera) ----------
+    match /products/{id}   { allow read: if true; allow write: if isAdmin(); }
+    match /colors/{id}     { allow read: if true; allow write: if isAdmin(); }
+    match /sizes/{id}      { allow read: if true; allow write: if isAdmin(); }
+    match /categories/{id} { allow read: if true; allow write: if isAdmin(); }
+
+    // ---------- Configurações da loja ----------
+    // descontos, cupons, barra de avisos, banners, organização da home, opções de produto
+    match /settings/{id}   { allow read: if true; allow write: if isAdmin(); }
+
+    // ---------- Eventos ----------
+    function eventPath(eventId) { return /databases/$(database)/documents/events/$(eventId); }
+    function regPath(eventId, code) { return /databases/$(database)/documents/events/$(eventId)/registrations/$(code); }
+
+    match /events/{eventId} {
+      // Site: só eventos publicados e visíveis. Admin: todos.
+      allow read: if isAdmin()
+        || (resource.data.visible == true && resource.data.status == "published");
+      allow create, delete: if isAdmin();
+      // Admin edita tudo. O público só soma +1 inscrito, junto com uma inscrição nova.
+      allow update: if isAdmin() || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(["registeredCount", "lastCode"])
+        && request.resource.data.registeredCount == resource.data.registeredCount + 1
+        && (resource.data.capacity == null || request.resource.data.registeredCount <= resource.data.capacity)
+        && resource.data.status == "published"
+        && !exists(regPath(eventId, request.resource.data.lastCode))
+        && existsAfter(regPath(eventId, request.resource.data.lastCode))
+      );
+
+      match /registrations/{code} {
+        // A lista de inscritos é só do admin.
+        allow read, update, delete: if isAdmin();
+        allow create: if request.resource.data.code == code
+          && request.resource.data.checkedIn == false
+          && request.resource.data.name is string && request.resource.data.name.size() <= 120
+          && request.resource.data.email is string && request.resource.data.email.size() <= 200
+          && request.resource.data.phone is string && request.resource.data.phone.size() <= 30
+          && getAfter(eventPath(eventId)).data.registeredCount == get(eventPath(eventId)).data.registeredCount + 1
+          && existsAfter(/databases/$(database)/documents/events/$(eventId)/locks/$(request.resource.data.lockId));
+      }
+
+      // Trava de "um e-mail por evento" (o id é um código, não mostra o e-mail).
+      match /locks/{lockId} {
+        allow get: if true;
+        allow create: if existsAfter(regPath(eventId, request.resource.data.code));
+        allow list, update: if false;
+        allow delete: if isAdmin();
+      }
+    }
+
+    // E-mail de confirmação: só junto com uma inscrição nova, para o e-mail inscrito.
+    // Quem envia é a HostGator (public/api/evento-email.php), com a conta de serviço.
+    match /mail/{mailId} {
+      allow create: if mailId == request.resource.data.code
+        && request.resource.data.keys().hasOnly(["to", "template", "eventId", "code"])
+        && request.resource.data.template.name == "evento-confirmacao"
+        && !exists(regPath(request.resource.data.eventId, request.resource.data.code))
+        && existsAfter(regPath(request.resource.data.eventId, request.resource.data.code))
+        && getAfter(regPath(request.resource.data.eventId, request.resource.data.code)).data.email == request.resource.data.to;
+      allow read, update, delete: if isAdmin();
+    }
+
+  }
+}

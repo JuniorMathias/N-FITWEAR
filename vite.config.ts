@@ -7,4 +7,11 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  server: {
+    // Teste local do e-mail: /api/*.php vai para o PHP rodando em
+    // "npm run dev:email" (porta 8787). Em produção quem responde é a HostGator.
+    proxy: {
+      "/api": "http://localhost:8787",
+    },
+  },
 });

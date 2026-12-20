@@ -19,7 +19,7 @@ export default function ProductsAdminList() {
   }, [products, search]);
 
   return (
-    <div className="max-w-5xl mx-auto p-8 space-y-6">
+    <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl font-semibold text-neutral-900">
@@ -32,19 +32,6 @@ export default function ProductsAdminList() {
           </p>
         </div>
         <div>
-          <Link
-          to="/admin/cupom"
-          className="inline-flex items-center mr-2 justify-center rounded-lg bg-neutral-900 text-white px-4 py-2 text-sm font-medium hover:bg-neutral-800 transition"
-        >
-          Cupons
-        </Link>
-
-         <Link
-          to="/admin/descontos"
-          className="inline-flex items-center mr-2 justify-center rounded-lg bg-neutral-900 text-white px-4 py-2 text-sm font-medium hover:bg-neutral-800 transition"
-        >
-          Tabela Descontos
-        </Link>
 
         <Link
           to="/admin/addproduto"

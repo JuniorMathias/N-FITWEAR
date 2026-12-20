@@ -6,11 +6,11 @@ interface Props {
 }
 
 export function PublicOnlyRoute({ children }: Props) {
-  const { user, loading } = useAuth();
+  const { isAdmin, loading } = useAuth();
 
   if (loading) return null;
 
-  if (user) {
+  if (isAdmin) {
     return <Navigate to="/admin/produtos" replace />;
   }
 

@@ -1,7 +1,6 @@
 // src/components/Admin/DiscountAdminForm.tsx
 import { useEffect, useState } from "react";
 import type { DiscountTier } from "../../types/discount";
-import { Link } from "react-router-dom";
 import { FiTrash2 } from "react-icons/fi";
 import { useToast } from "../ui/Toast/ToastContext";
 import { getDiscounts, saveDiscounts } from "../../services/discountService";
@@ -62,13 +61,6 @@ export default function DiscountAdminForm() {
     <div className="max-w-2xl mx-auto p-4">
       <div className="flex items-center justify-between mb-4 gap-2 flex-wrap">
         <h2 className="text-lg font-semibold">Gerenciar descontos</h2>
-
-        <Link
-          to="/admin/produtos"
-          className="inline-flex items-center justify-center rounded-lg bg-neutral-900 text-white px-4 py-2 text-sm font-medium hover:bg-neutral-800 transition"
-        >
-          Ver Produtos
-        </Link>
       </div>
 
       <div className="flex flex-col gap-4">
